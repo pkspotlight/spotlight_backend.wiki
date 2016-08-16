@@ -17,3 +17,7 @@ The `-F user_id=MSqQgWf9SD` section indicates that the action relates to a user 
 Say I have 3 files - kid1.mp4 kid2.mp4 kid3.mov and I want to create a combined video with an mp3 that is called audio.mp3
 
 The CURL command to execute it would be `curl -F audio=@audio.mp3 -F video1=@kid1.mp4 -F video2=@kid2.mp4 -F video3=@kid3.mov -F user_id=MSqQgWf9SD -F metadata={} http://api.myspotlight.me/video/upload` 
+
+The response will include a response that includes the video IDs that were created. The `combined_video_id` will contain the ID of the new combined video object that got queued in the backend. 
+
+To obtain an URL for the combined video, you can get it with `curl -L "api.myspotlight.me/video/find_combined?user_id=MSqQgWf9SD&video_id=afcCuhydwQ"`
