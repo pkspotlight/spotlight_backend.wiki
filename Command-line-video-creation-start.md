@@ -1,6 +1,6 @@
 # Example command
 
-`curl -F audio=@tail\ toddle.mp3 -F video1=@VID_20160811_092931.mp4 -F video2=@VID_20160811_092953.mp4 -F user_id=MSqQgWf9SD -F metadata={} http://spotlight.us-east-1.elasticbeanstalk.com/video/upload` 
+`curl -F audio=@tail\ toddle.mp3 -F video1=@VID_20160811_092931.mp4 -F video2=@VID_20160811_092953.mp4 -F user_id=MSqQgWf9SD -F metadata={} http://api.myspotlight.me/video/upload` 
 
 ## Explanation
 
@@ -11,3 +11,9 @@ The `-F audio=@tail\ toddle.mp3` section indicates that there will be an upload 
 The `-F video1=@VID_20160811_092931.mp4 -F video2=@VID_20160811_092953.mp4` section indicates that there will be one video uploaded with the name "video1", followed by another video with the name "video2". 
 
 The `-F user_id=MSqQgWf9SD` section indicates that the action relates to a user with a specified ID.
+
+# Example use case
+
+Say I have 3 files - kid1.mp4 kid2.mp4 kid3.mov and I want to create a combined video with an mp3 that is called audio.mp3
+
+The CURL command to execute it would be `curl -F audio=@audio.mp3 -F video1=@kid1.mp4 -F video2=@kid2.mp4 -F video3=@kid3.mov -F user_id=MSqQgWf9SD -F metadata={} http://api.myspotlight.me/video/upload` 
